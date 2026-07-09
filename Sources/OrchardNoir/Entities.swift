@@ -485,12 +485,17 @@ final class VehicleNode: SKNode {
         blue.alpha = 0.25
         lightBar.addChild(blue)
 
-        let flash = SKAction.sequence([
+        let redFlash = SKAction.sequence([
             .fadeAlpha(to: 0.25, duration: 0.14),
             .fadeAlpha(to: 1, duration: 0.14)
         ])
-        red.run(.repeatForever(flash))
-        blue.run(.repeatForever(flash.reversed()))
+        // Keep the opposite phase explicit: repeating a reversed sequence can wedge SpriteKit.
+        let blueFlash = SKAction.sequence([
+            .fadeAlpha(to: 1, duration: 0.14),
+            .fadeAlpha(to: 0.25, duration: 0.14)
+        ])
+        red.run(.repeatForever(redFlash))
+        blue.run(.repeatForever(blueFlash))
     }
 }
 
